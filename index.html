@@ -43,28 +43,30 @@
         
         <div class="lang-section">
             <h2>Privacy Policy (EN)</h2>
-            <p><strong>Last updated: March 2026</strong></p>
-            <p>1. <strong>Data Collection:</strong> We only collect your Telegram ID, first name, and the cycle dates you manually enter.</p>
-            <p>2. <strong>Data Usage:</strong> Data is used solely to calculate your cycle predictions and display them in the app/bot.</p>
-            <p>3. <strong>Data Storage:</strong> Your information is stored securely in a Supabase database. We do not sell or share your data with third parties.</p>
-            <p>4. <strong>Data Deletion:</strong> You can delete your data via the <code>/delete</code> command.</p>
-            <p>5. <strong>Error Monitoring:</strong> We use Sentry to track technical errors. When an error occurs, your Telegram ID and technical device information (browser version, error stack trace) may be transmitted. This data is used exclusively to fix bugs and improve stability.</p>
-            <p>6. <strong>Premium Subscription:</strong> If you purchase a Premium subscription, the payment is processed by Telegram via Telegram Stars. We do not receive or store any payment card data. Only the fact of subscription activation and its expiry date are stored in our database.</p>
-            <p>7. <strong>Local Settings:</strong> Your language preference and visual theme are stored locally on your device (localStorage). This data is never sent to our servers.</p>
+            <p><strong>Last updated: November 2026</strong></p>
+            <p>1. <strong>Data Collection:</strong> We collect your Telegram ID, first name, username (if available), language preference, time zone (if provided or detected for reminders), and the cycle dates, symptoms, mood, flow intensity, and personal notes you manually enter or import.</p>
+            <p>2. <strong>Clue History Import:</strong> If you import your history from a Clue export archive, the file is parsed locally on your device. The archive itself is not uploaded to our servers; only the extracted cycle and symptom records you confirm are saved.</p>
+            <p>3. <strong>Data Usage:</strong> Data is used solely to calculate your cycle predictions, generate charts and reports (including the doctor-ready HTML report and bot summaries), and deliver Telegram reminders you opt into.</p>
+            <p>4. <strong>Data Storage:</strong> Your information is stored in a Supabase database with Row Level Security. We do not sell or share your personal health data with third parties, and we do not show ads.</p>
+            <p>5. <strong>Data Deletion:</strong> You can permanently delete your account and all associated data at any time via the <code>/delete</code> command in the Telegram bot.</p>
+            <p>6. <strong>Error Monitoring &amp; Product Analytics:</strong> We use Sentry to diagnose technical errors (which may include your Telegram ID, stack trace, and device/browser info; text in session replays is masked). We also record anonymized usage events (e.g., app opens and feature usage without health details or notes) and use Telegram Mini Apps Analytics (<code>@telegram-apps/analytics</code>) to measure stability and app performance.</p>
+            <p>7. <strong>Premium Subscription:</strong> Payments are processed by Telegram via Telegram Stars. We do not receive or store any payment card data. Only the activation record and subscription expiry date are stored in our database.</p>
+            <p>8. <strong>Local Settings:</strong> Visual theme preferences are stored locally on your device (<code>localStorage</code>). Your language setting is stored locally and synced with the server so the bot and reminders use your preferred language.</p>
         </div>
 
         <div class="divider"></div>
 
         <div class="lang-section">
             <h2>Политика конфиденциальности (RU)</h2>
-            <p><strong>Последнее обновление: Март 2026</strong></p>
-            <p>1. <strong>Сбор данных:</strong> Мы собираем только ваш Telegram ID, имя и даты циклов, которые вы вводите вручную.</p>
-            <p>2. <strong>Использование данных:</strong> Данные используются исключительно для расчета прогнозов цикла и их отображения в приложении/боте.</p>
-            <p>3. <strong>Хранение данных:</strong> Ваша информация надежно хранится в базе данных Supabase. Мы не продаем и не передаем ваши данные третьим лицам.</p>
-            <p>4. <strong>Удаление данных:</strong> Вы можете удалить ваши данные в любое время через команду <code>/delete</code>.</p>
-            <p>5. <strong>Мониторинг ошибок:</strong> Мы используем сервис Sentry для отслеживания технических ошибок. При возникновении ошибки могут быть переданы ваш Telegram ID и техническая информация об устройстве (версия браузера, стек вызовов). Эти данные используются исключительно для исправления ошибок и улучшения стабильности приложения.</p>
-            <p>6. <strong>Premium-подписка:</strong> При покупке Premium-подписки платёж обрабатывается Telegram через Telegram Stars. Мы не получаем и не храним данные банковских карт. В нашей базе данных сохраняется только факт активации подписки и дата её окончания.</p>
-            <p>7. <strong>Локальные настройки:</strong> Настройки языка и визуальной темы хранятся локально на вашем устройстве (localStorage). Эти данные никогда не передаются на наши серверы.</p>
+            <p><strong>Последнее обновление: Ноябрь 2026</strong></p>
+            <p>1. <strong>Сбор данных:</strong> Мы собираем ваш Telegram ID, имя, username (при наличии), выбранный язык, часовой пояс (для своевременных напоминаний), а также даты циклов, симптомы, настроение, интенсивность выделений и личные заметки, которые вы вводите вручную или импортируете.</p>
+            <p>2. <strong>Импорт истории из Clue:</strong> При импорте архива Clue файл расшифровывается и разбирается локально на вашем устройстве. Сам архив не загружается на сервер — сохраняются только подтверждённые вами записи циклов и симптомов.</p>
+            <p>3. <strong>Использование данных:</strong> Данные используются исключительно для расчёта прогнозов цикла, построения графиков и отчётов (включая отчёт для врача и сводки в боте), а также для отправки напоминаний в Telegram, на которые вы согласились.</p>
+            <p>4. <strong>Хранение данных:</strong> Информация хранится в базе данных Supabase с изоляцией доступа (Row Level Security). Мы не продаём и не передаём ваши персональные данные о здоровье третьим лицам и не показываем рекламу.</p>
+            <p>5. <strong>Удаление данных:</strong> Вы можете полностью удалить свой аккаунт и все связанные данные в любой момент через команду <code>/delete</code> в Telegram-боте.</p>
+            <p>6. <strong>Мониторинг ошибок и аналитика:</strong> Мы используем Sentry для отслеживания технических сбоев (могут передаваться Telegram ID, стек ошибки и технические параметры устройства; текст в записях сессий маскируется). Также мы фиксируем обезличенные события использования функций (без содержимого записей и заметок) и используем аналитику Telegram Mini Apps (<code>@telegram-apps/analytics</code>) для оценки стабильности и скорости работы.</p>
+            <p>7. <strong>Premium-подписка:</strong> Оплата обрабатывается Telegram через Telegram Stars. Мы не получаем и не храним данные банковских карт. В базе данных сохраняется только факт активации и дата окончания подписки.</p>
+            <p>8. <strong>Локальные настройки:</strong> Выбранная тема оформления хранится локально на вашем устройстве (<code>localStorage</code>). Настройка языка хранится локально и синхронизируется с сервером, чтобы бот и напоминания работали на нужном языке.</p>
         </div>
 
         <div class="footer">
