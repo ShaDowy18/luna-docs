@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luna Cycle — Private Period Tracker in Telegram</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f1f5f9;
+            --muted: #cbd5e1;
+            --secondary: #94a3b8;
+            --accent: #ec4899;
+            --accent-hover: #db2777;
+            --border: #334155;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 24px 16px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 680px;
+            background: var(--card);
+            padding: 36px 32px;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+            border: 1px solid var(--border);
+        }
+        .badge {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(236, 72, 153, 0.16);
+            color: #f9a8d4;
+            margin-bottom: 12px;
+        }
+        h1 {
+            margin: 0 0 10px;
+            font-size: 1.9rem;
+            line-height: 1.2;
+        }
+        .lead {
+            color: var(--muted);
+            margin: 0 0 24px;
+            font-size: 1.05rem;
+        }
+        .cta {
+            display: inline-block;
+            background: var(--accent);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 13px 24px;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: background 0.15s ease;
+        }
+        .cta:hover { background: var(--accent-hover); }
+        .sub-cta {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: var(--secondary);
+        }
+        h2 {
+            margin: 28px 0 12px;
+            font-size: 1.15rem;
+            color: #f9a8d4;
+        }
+        ul {
+            margin: 0;
+            padding-left: 20px;
+            color: var(--muted);
+        }
+        li { margin-bottom: 8px; }
+        .note {
+            margin-top: 24px;
+            padding: 14px 16px;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid var(--border);
+            font-size: 0.9rem;
+            color: var(--secondary);
+        }
+        .footer {
+            margin-top: 28px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            font-size: 0.85rem;
+            color: var(--secondary);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .footer a { color: #f9a8d4; text-decoration: none; }
+        .footer a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <span class="badge">Free Early Access until Jan 31, 2027</span>
+        <h1>Luna Cycle</h1>
+        <p class="lead">
+            A calm, private period and cycle tracker that runs inside Telegram as a Mini App.
+            No separate 100 MB app to install, no email, no password, and zero ads.
+        </p>
+
+        <a id="open-tg" class="cta" href="https://t.me/Luna_Cycle_Bot?startapp=m_web">
+            Open Luna Cycle in Telegram
+        </a>
+        <p class="sub-cta">Works on iOS, Android, and Telegram Desktop.</p>
+
+        <h2>What's included</h2>
+        <ul>
+            <li><strong>Two-tap period logging:</strong> calendar-based period and fertile window estimates shown as honest ranges.</li>
+            <li><strong>Import from Flo or Clue:</strong> bring your existing cycle history — your export file is parsed locally on your device.</li>
+            <li><strong>Symptom &amp; mood diary:</strong> log inside the app or directly in bot chat with <code>/log</code>.</li>
+            <li><strong>Gentle Telegram reminders:</strong> tap <em>"Started today"</em> right in the reminder.</li>
+            <li><strong>Doctor-ready reports:</strong> export an HTML report of your cycles and symptoms or get a monthly <code>/report</code> in chat.</li>
+        </ul>
+
+        <div class="note">
+            <strong>Privacy, honestly:</strong> you sign in with your Telegram account. Your records are stored in Supabase with Row Level Security so they sync across devices (this is not end-to-end encrypted). No ads, we never sell or share your data, and <code>/delete</code> permanently removes everything anytime. Luna Cycle is not a medical device or a method of contraception.
+        </div>
+
+        <footer class="footer">
+            <a href="./">Privacy Policy</a>
+            <a href="https://t.me/LunaCycleSupport">Support (@LunaCycleSupport)</a>
+        </footer>
+    </main>
+
+    <script>
+        (function () {
+            var params = new URLSearchParams(window.location.search);
+            var raw = params.get('src') || '';
+            var label = /^[a-z0-9_-]{1,60}$/i.test(raw) ? raw : 'm_web';
+            var link = document.getElementById('open-tg');
+            if (link) {
+                link.href = 'https://t.me/Luna_Cycle_Bot?startapp=' + encodeURIComponent(label);
+            }
+        })();
+    </script>
+</body>
+</html>
