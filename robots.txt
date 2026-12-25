@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shadowy18.github.io/luna-docs/sitemap.xml
