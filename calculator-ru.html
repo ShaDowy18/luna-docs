@@ -50,12 +50,20 @@
             калькулятор сразу покажет календарную оценку ближайших 3 циклов, окна овуляции и ПМС.
         </p>
 
-        <form class="calc-form" novalidate onsubmit="return false;">
+        <form class="calc-form" novalidate>
             <div class="form-grid">
                 <div class="field">
                     <label for="last-period-date">Начало последних месячных</label>
-                    <input id="last-period-date" name="last-period-date" type="date" required>
-                    <span class="field-hint">Первый день последних месячных</span>
+                    <input
+                        id="last-period-date"
+                        name="last-period-date"
+                        type="date"
+                        min="1970-01-01"
+                        max="2100-12-31"
+                        aria-describedby="last-period-date-hint"
+                        required
+                    >
+                    <span id="last-period-date-hint" class="field-hint">Первый день последних месячных</span>
                 </div>
                 <div class="field">
                     <label for="cycle-length">Длина цикла (дней)</label>
@@ -68,9 +76,10 @@
                         max="45"
                         step="1"
                         value="28"
+                        aria-describedby="cycle-length-hint"
                         required
                     >
-                    <span class="field-hint">По умолчанию 28 (от 20 до 45)</span>
+                    <span id="cycle-length-hint" class="field-hint">По умолчанию 28 (от 20 до 45)</span>
                 </div>
                 <div class="field">
                     <label for="period-duration">Длительность (дней)</label>
@@ -83,9 +92,10 @@
                         max="10"
                         step="1"
                         value="5"
+                        aria-describedby="period-duration-hint"
                         required
                     >
-                    <span class="field-hint">По умолчанию 5 (от 1 до 10)</span>
+                    <span id="period-duration-hint" class="field-hint">По умолчанию 5 (от 1 до 10)</span>
                 </div>
             </div>
             <p class="local-privacy">
@@ -100,8 +110,12 @@
             </div>
         </noscript>
 
-        <div id="calc-error" class="alert alert-error hidden" role="alert"></div>
-        <div id="calc-warning" class="alert alert-warning hidden" role="status"></div>
+        <div role="alert" aria-atomic="true">
+            <p id="calc-error" class="alert alert-error hidden"></p>
+        </div>
+        <div role="status" aria-atomic="true">
+            <p id="calc-warning" class="alert alert-warning hidden"></p>
+        </div>
 
         <div class="cta-box">
             <p class="cta-title">Сохранить прогноз и получать напоминания в Telegram</p>
@@ -116,10 +130,10 @@
             </p>
         </div>
 
-        <section id="calc-results-section" aria-live="polite">
+        <section id="calc-results-section">
             <div class="results-header">
                 <h2>Прогноз на ближайшие 3 цикла</h2>
-                <span id="results-meta" class="results-meta"></span>
+                <span id="results-meta" class="results-meta" aria-live="polite" aria-atomic="true"></span>
             </div>
             <div id="cycle-list" class="cycle-list"></div>
         </section>
@@ -156,11 +170,11 @@
         </div>
 
         <div class="note">
-            <strong>Честный дисклеймер:</strong> калькулятор строит простую календарную оценку по средней длине цикла (овуляция ориентировочно за 14 дней до прогнозируемого начала, ПМС-окно — за 1–5 дней). Он не учитывает тесты на ЛГ, базальную температуру, стресс и индивидуальные колебания прошлых циклов. Luna Cycle не является медицинским изделием и не может использоваться как метод контрацепции.
+            <strong>Честный дисклеймер:</strong> калькулятор строит простую календарную оценку по средней длине цикла (овуляция ориентировочно за 14 дней до прогнозируемого начала, ПМС-окно — за 1–5 дней; если реальное начало цикла сместится, окна овуляции, фертильности и ПМС сдвигаются вместе с ним). Расчёт не учитывает тесты на ЛГ, базальную температуру, стресс и индивидуальные колебания прошлых циклов. Luna Cycle не является медицинским изделием и не может использоваться как метод контрацепции.
         </div>
 
         <div class="note">
-            <strong>О приватности приложения:</strong> вход в Luna Cycle происходит через ваш аккаунт Telegram, записи хранятся в Supabase с изоляцией доступа (Row Level Security) для синхронизации между устройствами (без сквозного шифрования E2EE). Мы не показываем рекламу, не продаём и не передаём данные третьим лицам, а команда <code>/delete</code> в боте навсегда удаляет аккаунт и все записи.
+            <strong>О приватности приложения:</strong> вход в Luna Cycle происходит через ваш аккаунт Telegram, записи хранятся в Supabase с изоляцией доступа (Row Level Security) для синхронизации между устройствами (без сквозного шифрования E2EE). Мы не показываем рекламу, не продаём и не передаём ваши персональные данные о здоровье третьим лицам, а команда <code>/delete</code> в боте навсегда удаляет аккаунт и все записи.
         </div>
 
         <footer class="footer">

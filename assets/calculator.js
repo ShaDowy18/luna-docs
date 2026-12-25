@@ -54,8 +54,11 @@
         ru: {
             locale: 'ru-RU',
             cycleLabel: function (n) { return 'Цикл ' + n; },
-            expectedWindow: function (range, variance) {
-                return 'Ожидаемое окно: ' + range + ' (±' + variance + ' дн.)';
+            expectedWindow: function (range, variance, isSymmetric) {
+                if (isSymmetric) {
+                    return 'Ожидаемое окно: ' + range + ' (±' + variance + ' дн.)';
+                }
+                return 'Ожидаемое окно: ' + range;
             },
             periodLabel: 'Ожидаемые месячные',
             periodSub: function (days) {
@@ -72,15 +75,18 @@
             },
             atypicalCycleWarning:
                 'Длина цикла вне типичного диапазона 21–35 дней. Календарная оценка в этом случае особенно условна — при заметных колебаниях лучше ориентироваться на личную историю и при необходимости обсудить цикл с врачом.',
-            invalidDateError: 'Укажите корректную дату начала последних месячных (ГГГГ-ММ-ДД).',
+            invalidDateError: 'Укажите корректную дату начала последних месячных (ГГГГ-ММ-ДД, с 1970 по 2100 год).',
             invalidCycleError: 'Длина цикла должна быть целым числом от 20 до 45 дней.',
             invalidDurationError: 'Длительность месячных должна быть целым числом от 1 до 10 дней.'
         },
         en: {
             locale: 'en-US',
             cycleLabel: function (n) { return 'Cycle ' + n; },
-            expectedWindow: function (range, variance) {
-                return 'Expected window: ' + range + ' (±' + variance + ' days)';
+            expectedWindow: function (range, variance, isSymmetric) {
+                if (isSymmetric) {
+                    return 'Expected window: ' + range + ' (±' + variance + ' days)';
+                }
+                return 'Expected window: ' + range;
             },
             periodLabel: 'Estimated period',
             periodSub: function (days) {
@@ -97,7 +103,7 @@
             },
             atypicalCycleWarning:
                 'This cycle length is outside the typical 21–35 day range. Calendar estimates are especially rough here — tracking your own history over several cycles is more reliable, and persistent irregularity is worth discussing with a clinician.',
-            invalidDateError: 'Please enter a valid start date for your last period (YYYY-MM-DD).',
+            invalidDateError: 'Please enter a valid start date for your last period (YYYY-MM-DD, between 1970 and 2100).',
             invalidCycleError: 'Average cycle length must be a whole number between 20 and 45 days.',
             invalidDurationError: 'Period duration must be a whole number between 1 and 10 days.'
         }
@@ -115,14 +121,16 @@
         return num < 10 ? '0' + num : String(num);
     }
 
-    function parseCalendarDay(day) {
+    function parseCalendarDay(day, enforceInputBounds) {
         if (typeof day !== 'string') return null;
         var match = DATE_RE.exec(day.trim());
         if (!match) return null;
         var year = Number(match[1]);
         var month = Number(match[2]);
         var date = Number(match[3]);
-        if (year < CONSTANTS.MIN_YEAR || year > CONSTANTS.MAX_YEAR) return null;
+        if (enforceInputBounds && (year < CONSTANTS.MIN_YEAR || year > CONSTANTS.MAX_YEAR)) {
+            return null;
+        }
         var utc = new Date(Date.UTC(year, month - 1, date));
         if (
             utc.getUTCFullYear() !== year ||
@@ -145,7 +153,7 @@
     }
 
     function shiftCalendarDay(day, offsetDays) {
-        var utc = parseCalendarDay(day);
+        var utc = parseCalendarDay(day, false);
         if (!utc) return null;
         utc.setUTCDate(utc.getUTCDate() + offsetDays);
         return formatIsoDate(utc);
@@ -158,7 +166,7 @@
 
     function parseWholeInt(value) {
         if (typeof value === 'number') {
-            return Number.isInteger(value) ? value : null;
+            return isFinite(value) && Math.floor(value) === value ? value : null;
         }
         if (typeof value !== 'string') return null;
         var trimmed = value.trim();
@@ -167,25 +175,31 @@
     }
 
     function calculateForecast(lastStartDay, cycleLengthInput, periodDurationInput, count) {
-        var parsedDate = parseCalendarDay(lastStartDay);
-        if (!parsedDate) {
-            return { error: 'invalid_date', cycles: [] };
-        }
+        var parsedDate = parseCalendarDay(lastStartDay, true);
         var cycleLength = parseWholeInt(cycleLengthInput);
+        var periodDuration = parseWholeInt(periodDurationInput);
+
+        var errors = [];
+        if (!parsedDate) {
+            errors.push('invalid_date');
+        }
         if (
             cycleLength === null ||
             cycleLength < CONSTANTS.MIN_CYCLE_LENGTH ||
             cycleLength > CONSTANTS.MAX_CYCLE_LENGTH
         ) {
-            return { error: 'invalid_cycle_length', cycles: [] };
+            errors.push('invalid_cycle_length');
         }
-        var periodDuration = parseWholeInt(periodDurationInput);
         if (
             periodDuration === null ||
             periodDuration < CONSTANTS.MIN_PERIOD_DURATION ||
             periodDuration > CONSTANTS.MAX_PERIOD_DURATION
         ) {
-            return { error: 'invalid_period_duration', cycles: [] };
+            errors.push('invalid_period_duration');
+        }
+
+        if (errors.length > 0) {
+            return { error: errors[0], errors: errors, cycles: [] };
         }
 
         var normalizedStart = formatIsoDate(parsedDate);
@@ -195,18 +209,19 @@
 
         for (var i = 0; i < total; i++) {
             var step = i + 1;
-            var predictedDate = shiftCalendarDay(normalizedStart, cycleLength * step);
+            var centerOffset = cycleLength * step;
+            var predictedDate = shiftCalendarDay(normalizedStart, centerOffset);
             var variance = i === 0 ? baseVariance : Math.ceil(baseVariance * Math.sqrt(step));
             var minOffset = CONSTANTS.MIN_CYCLE_LENGTH * step;
             var maxOffset = CONSTANTS.MAX_CYCLE_LENGTH * step;
-            var rangeStart = shiftCalendarDay(
-                normalizedStart,
-                Math.max(minOffset, cycleLength * step - variance)
-            );
-            var rangeEnd = shiftCalendarDay(
-                normalizedStart,
-                Math.min(maxOffset, cycleLength * step + variance)
-            );
+            var rawStartOffset = centerOffset - variance;
+            var rawEndOffset = centerOffset + variance;
+            var clampedStartOffset = Math.max(minOffset, rawStartOffset);
+            var clampedEndOffset = Math.min(maxOffset, rawEndOffset);
+            var isSymmetricRange =
+                clampedStartOffset === rawStartOffset && clampedEndOffset === rawEndOffset;
+            var rangeStart = shiftCalendarDay(normalizedStart, clampedStartOffset);
+            var rangeEnd = shiftCalendarDay(normalizedStart, clampedEndOffset);
             var periodEnd = shiftCalendarDay(predictedDate, periodDuration - 1);
             var ovulationDate = shiftCalendarDay(
                 predictedDate,
@@ -238,6 +253,7 @@
                 rangeStart: rangeStart,
                 rangeEnd: rangeEnd,
                 variance: variance,
+                isSymmetricRange: isSymmetricRange,
                 ovulationDate: ovulationDate,
                 ovulationWindowStart: ovulationWindowStart,
                 ovulationWindowEnd: ovulationWindowEnd,
@@ -250,6 +266,7 @@
 
         return {
             error: null,
+            errors: [],
             lastStartDay: normalizedStart,
             cycleLength: cycleLength,
             periodDuration: periodDuration,
@@ -261,7 +278,7 @@
     }
 
     function formatDisplayDay(day, lang, includeYear) {
-        var utc = parseCalendarDay(day);
+        var utc = parseCalendarDay(day, false);
         if (!utc) return day;
         var locale = (COPY[lang] || COPY.en).locale;
         try {
@@ -318,6 +335,17 @@
         return box;
     }
 
+    function setFieldDescribedBy(input, baseHintId, isInvalid) {
+        var ids = [];
+        if (baseHintId) ids.push(baseHintId);
+        if (isInvalid) ids.push('calc-error');
+        if (ids.length > 0) {
+            input.setAttribute('aria-describedby', ids.join(' '));
+        } else {
+            input.removeAttribute('aria-describedby');
+        }
+    }
+
     function initPage() {
         var rootEl = document.querySelector('[data-luna-calculator]');
         if (!rootEl) return;
@@ -325,6 +353,7 @@
         var lang = rootEl.getAttribute('data-lang') === 'ru' ? 'ru' : 'en';
         var t = COPY[lang];
 
+        var formEl = rootEl.querySelector('.calc-form');
         var dateInput = document.getElementById('last-period-date');
         var cycleInput = document.getElementById('cycle-length');
         var durationInput = document.getElementById('period-duration');
@@ -336,6 +365,12 @@
 
         if (!dateInput || !cycleInput || !durationInput || !listEl) return;
 
+        if (formEl) {
+            formEl.addEventListener('submit', function (event) {
+                event.preventDefault();
+            });
+        }
+
         if (!dateInput.value) {
             dateInput.value = todayLocalDay();
         }
@@ -346,16 +381,18 @@
             durationInput.value = String(CONSTANTS.DEFAULT_PERIOD_DURATION);
         }
 
-        function setInvalidStates(errorCode) {
-            dateInput.setAttribute('aria-invalid', errorCode === 'invalid_date' ? 'true' : 'false');
-            cycleInput.setAttribute(
-                'aria-invalid',
-                errorCode === 'invalid_cycle_length' ? 'true' : 'false'
-            );
-            durationInput.setAttribute(
-                'aria-invalid',
-                errorCode === 'invalid_period_duration' ? 'true' : 'false'
-            );
+        function setInvalidStates(errors) {
+            var badDate = errors.indexOf('invalid_date') !== -1;
+            var badCycle = errors.indexOf('invalid_cycle_length') !== -1;
+            var badDuration = errors.indexOf('invalid_period_duration') !== -1;
+
+            dateInput.setAttribute('aria-invalid', badDate ? 'true' : 'false');
+            cycleInput.setAttribute('aria-invalid', badCycle ? 'true' : 'false');
+            durationInput.setAttribute('aria-invalid', badDuration ? 'true' : 'false');
+
+            setFieldDescribedBy(dateInput, 'last-period-date-hint', badDate);
+            setFieldDescribedBy(cycleInput, 'cycle-length-hint', badCycle);
+            setFieldDescribedBy(durationInput, 'period-duration-hint', badDuration);
         }
 
         function render() {
@@ -366,32 +403,55 @@
                 CONSTANTS.FORECAST_COUNT
             );
 
-            setInvalidStates(result.error);
+            setInvalidStates(result.errors);
 
             if (result.error) {
-                var message = t.invalidDateError;
-                if (result.error === 'invalid_cycle_length') message = t.invalidCycleError;
-                if (result.error === 'invalid_period_duration') message = t.invalidDurationError;
-                errorBox.textContent = message;
-                errorBox.classList.remove('hidden');
-                warningBox.classList.add('hidden');
-                resultsSection.classList.add('hidden');
+                var messages = [];
+                if (result.errors.indexOf('invalid_date') !== -1) {
+                    messages.push(t.invalidDateError);
+                }
+                if (result.errors.indexOf('invalid_cycle_length') !== -1) {
+                    messages.push(t.invalidCycleError);
+                }
+                if (result.errors.indexOf('invalid_period_duration') !== -1) {
+                    messages.push(t.invalidDurationError);
+                }
+                if (errorBox) {
+                    errorBox.textContent = messages.join(' ');
+                    errorBox.classList.remove('hidden');
+                }
+                if (warningBox) {
+                    warningBox.classList.add('hidden');
+                    warningBox.textContent = '';
+                }
+                if (resultsSection) {
+                    resultsSection.classList.add('hidden');
+                }
+                if (summaryMeta) {
+                    summaryMeta.textContent = '';
+                }
                 listEl.textContent = '';
                 return;
             }
 
-            errorBox.classList.add('hidden');
-            errorBox.textContent = '';
-
-            if (result.isAtypicalCycleLength) {
-                warningBox.textContent = t.atypicalCycleWarning;
-                warningBox.classList.remove('hidden');
-            } else {
-                warningBox.classList.add('hidden');
-                warningBox.textContent = '';
+            if (errorBox) {
+                errorBox.classList.add('hidden');
+                errorBox.textContent = '';
             }
 
-            resultsSection.classList.remove('hidden');
+            if (warningBox) {
+                if (result.isAtypicalCycleLength) {
+                    warningBox.textContent = t.atypicalCycleWarning;
+                    warningBox.classList.remove('hidden');
+                } else {
+                    warningBox.classList.add('hidden');
+                    warningBox.textContent = '';
+                }
+            }
+
+            if (resultsSection) {
+                resultsSection.classList.remove('hidden');
+            }
             if (summaryMeta) {
                 summaryMeta.textContent = t.summaryMeta(
                     result.cycleLength,
@@ -408,7 +468,8 @@
 
                 var head = createEl('div', 'cycle-card-head');
                 var headLeft = createEl('div');
-                headLeft.appendChild(createEl('div', 'cycle-index', t.cycleLabel(item.index)));
+                var heading = createEl('h3', 'cycle-heading');
+                heading.appendChild(createEl('span', 'cycle-index', t.cycleLabel(item.index)));
 
                 var predYear = Number(item.predictedDate.slice(0, 4));
                 var mainDateText = formatDisplayDay(
@@ -416,7 +477,8 @@
                     lang,
                     predYear !== currentYear
                 );
-                headLeft.appendChild(createEl('div', 'cycle-main-date', mainDateText));
+                heading.appendChild(createEl('span', 'cycle-main-date', mainDateText));
+                headLeft.appendChild(heading);
 
                 var rangeText = formatRange(
                     item.rangeStart,
@@ -425,7 +487,11 @@
                     currentYear
                 );
                 headLeft.appendChild(
-                    createEl('div', 'cycle-range', t.expectedWindow(rangeText, item.variance))
+                    createEl(
+                        'div',
+                        'cycle-range',
+                        t.expectedWindow(rangeText, item.variance, item.isSymmetricRange)
+                    )
                 );
 
                 head.appendChild(headLeft);

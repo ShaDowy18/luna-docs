@@ -6,8 +6,8 @@
     --text: #f1f5f9;
     --muted: #cbd5e1;
     --secondary: #94a3b8;
-    --accent: #ec4899;
-    --accent-hover: #db2777;
+    --accent: #db2777;
+    --accent-hover: #be185d;
     --accent-soft: rgba(236, 72, 153, 0.16);
     --accent-text: #f9a8d4;
     --violet-soft: rgba(168, 85, 247, 0.16);
@@ -167,9 +167,9 @@ h3 {
 }
 
 .field input:focus {
-    outline: none;
+    outline: 2px solid transparent;
     border-color: var(--focus);
-    box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.22);
+    box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.25);
 }
 
 .field input[aria-invalid="true"] {
@@ -191,7 +191,7 @@ h3 {
     padding: 12px 14px;
     border-radius: 10px;
     font-size: 0.9rem;
-    margin-bottom: 16px;
+    margin: 0 0 16px;
 }
 
 .alert-warning {
@@ -207,7 +207,7 @@ h3 {
 }
 
 .cta-box {
-    background: linear-gradient(135deg, rgba(236, 72, 153, 0.14), rgba(168, 85, 247, 0.12));
+    background: linear-gradient(135deg, rgba(219, 39, 119, 0.16), rgba(168, 85, 247, 0.12));
     border: 1px solid rgba(236, 72, 153, 0.35);
     border-radius: 14px;
     padding: 18px;
@@ -295,6 +295,13 @@ a:focus-visible {
     margin-bottom: 10px;
     padding-bottom: 10px;
     border-bottom: 1px solid rgba(51, 65, 85, 0.7);
+}
+
+.cycle-heading {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
 }
 
 .cycle-index {

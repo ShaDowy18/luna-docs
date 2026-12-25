@@ -50,12 +50,20 @@
             for an instant calendar estimate of your next 3 cycles, ovulation window, and PMS window.
         </p>
 
-        <form class="calc-form" novalidate onsubmit="return false;">
+        <form class="calc-form" novalidate>
             <div class="form-grid">
                 <div class="field">
                     <label for="last-period-date">First day of last period</label>
-                    <input id="last-period-date" name="last-period-date" type="date" required>
-                    <span class="field-hint">Start date of your last period</span>
+                    <input
+                        id="last-period-date"
+                        name="last-period-date"
+                        type="date"
+                        min="1970-01-01"
+                        max="2100-12-31"
+                        aria-describedby="last-period-date-hint"
+                        required
+                    >
+                    <span id="last-period-date-hint" class="field-hint">Start date of your last period</span>
                 </div>
                 <div class="field">
                     <label for="cycle-length">Cycle length (days)</label>
@@ -68,9 +76,10 @@
                         max="45"
                         step="1"
                         value="28"
+                        aria-describedby="cycle-length-hint"
                         required
                     >
-                    <span class="field-hint">Default 28 (range 20–45)</span>
+                    <span id="cycle-length-hint" class="field-hint">Default 28 (range 20–45)</span>
                 </div>
                 <div class="field">
                     <label for="period-duration">Period duration (days)</label>
@@ -83,9 +92,10 @@
                         max="10"
                         step="1"
                         value="5"
+                        aria-describedby="period-duration-hint"
                         required
                     >
-                    <span class="field-hint">Default 5 (range 1–10)</span>
+                    <span id="period-duration-hint" class="field-hint">Default 5 (range 1–10)</span>
                 </div>
             </div>
             <p class="local-privacy">
@@ -100,8 +110,12 @@
             </div>
         </noscript>
 
-        <div id="calc-error" class="alert alert-error hidden" role="alert"></div>
-        <div id="calc-warning" class="alert alert-warning hidden" role="status"></div>
+        <div role="alert" aria-atomic="true">
+            <p id="calc-error" class="alert alert-error hidden"></p>
+        </div>
+        <div role="status" aria-atomic="true">
+            <p id="calc-warning" class="alert alert-warning hidden"></p>
+        </div>
 
         <div class="cta-box">
             <p class="cta-title">Save this forecast &amp; get reminders in Telegram</p>
@@ -116,10 +130,10 @@
             </p>
         </div>
 
-        <section id="calc-results-section" aria-live="polite">
+        <section id="calc-results-section">
             <div class="results-header">
                 <h2>Next 3 cycles (estimate)</h2>
-                <span id="results-meta" class="results-meta"></span>
+                <span id="results-meta" class="results-meta" aria-live="polite" aria-atomic="true"></span>
             </div>
             <div id="cycle-list" class="cycle-list"></div>
         </section>
@@ -156,11 +170,11 @@
         </div>
 
         <div class="note">
-            <strong>Calendar estimate disclaimer:</strong> this calculator uses a simple calendar formula based on average cycle length (ovulation estimated 14 days before the next predicted start, PMS window 1–5 days before). It does not account for LH tests, basal body temperature, stress, or your past cycle variation. Luna Cycle is not a medical device or a method of contraception.
+            <strong>Calendar estimate disclaimer:</strong> this calculator uses a simple calendar formula based on average cycle length (ovulation estimated 14 days before the next predicted start, PMS window 1–5 days before; if your actual period starts earlier or later, the ovulation, fertile, and PMS windows shift along with it). It does not account for LH tests, basal body temperature, stress, or your past cycle variation. Luna Cycle is not a medical device or a method of contraception.
         </div>
 
         <div class="note">
-            <strong>App privacy, honestly:</strong> in Luna Cycle you sign in with your Telegram account, and your records are stored in Supabase with Row Level Security so they sync across devices (this is not end-to-end encrypted). No ads, we never sell or share your data, and <code>/delete</code> permanently removes everything anytime.
+            <strong>App privacy, honestly:</strong> in Luna Cycle you sign in with your Telegram account, and your records are stored in Supabase with Row Level Security so they sync across devices (this is not end-to-end encrypted). No ads, we never sell or share your personal health data with third parties, and <code>/delete</code> permanently removes everything anytime.
         </div>
 
         <footer class="footer">
