@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Period &amp; Ovulation Calculator Online — Luna Cycle</title>
+    <meta name="description" content="Free online period, ovulation, and PMS calculator for the next 3 cycles. Instant calculation in your browser with no sign-up, plus optional Telegram reminders.">
+    <link rel="canonical" href="https://shadowy18.github.io/luna-docs/calculator-en.html">
+    <link rel="alternate" hreflang="en" href="https://shadowy18.github.io/luna-docs/calculator-en.html">
+    <link rel="alternate" hreflang="ru" href="https://shadowy18.github.io/luna-docs/calculator-ru.html">
+    <link rel="alternate" hreflang="x-default" href="https://shadowy18.github.io/luna-docs/calculator-en.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Luna Cycle">
+    <meta property="og:title" content="Period &amp; Ovulation Calculator Online — Luna Cycle">
+    <meta property="og:description" content="Estimate your next 3 periods, ovulation window, and PMS window directly in your browser — no sign-up and no ads.">
+    <meta property="og:url" content="https://shadowy18.github.io/luna-docs/calculator-en.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="ru_RU">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Period &amp; Ovulation Calculator Online — Luna Cycle">
+    <meta name="twitter:description" content="Instant browser-based calendar estimate for your next 3 cycles, ovulation window, and PMS window.">
+    <link rel="stylesheet" href="./assets/calculator.css">
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": "Period & Ovulation Calculator — Luna Cycle",
+            "url": "https://shadowy18.github.io/luna-docs/calculator-en.html",
+            "inLanguage": "en",
+            "applicationCategory": "HealthApplication",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true,
+            "description": "Free client-side menstrual cycle, estimated ovulation window, and PMS calculator for the next 3 cycles."
+        }
+    </script>
+</head>
+<body>
+    <main class="container" data-luna-calculator data-lang="en">
+        <div class="top-bar">
+            <span class="badge">Runs in your browser · No sign-up</span>
+            <nav class="lang-switch" aria-label="Language switcher">
+                <a href="./calculator-ru.html" hreflang="ru" lang="ru">RU</a>
+                <span aria-current="page">EN</span>
+            </nav>
+        </div>
+
+        <h1>Period &amp; Ovulation Calculator</h1>
+        <p class="lead">
+            Enter the start date of your last period, your average cycle length, and period duration
+            for an instant calendar estimate of your next 3 cycles, ovulation window, and PMS window.
+        </p>
+
+        <form class="calc-form" novalidate>
+            <div class="form-grid">
+                <div class="field">
+                    <label for="last-period-date">First day of last period</label>
+                    <input
+                        id="last-period-date"
+                        name="last-period-date"
+                        type="date"
+                        min="1970-01-01"
+                        max="2100-12-31"
+                        aria-describedby="last-period-date-hint"
+                        required
+                    >
+                    <span id="last-period-date-hint" class="field-hint">Start date of your last period</span>
+                </div>
+                <div class="field">
+                    <label for="cycle-length">Cycle length (days)</label>
+                    <input
+                        id="cycle-length"
+                        name="cycle-length"
+                        type="number"
+                        inputmode="numeric"
+                        min="20"
+                        max="45"
+                        step="1"
+                        value="28"
+                        aria-describedby="cycle-length-hint"
+                        required
+                    >
+                    <span id="cycle-length-hint" class="field-hint">Default 28 (range 20–45)</span>
+                </div>
+                <div class="field">
+                    <label for="period-duration">Period duration (days)</label>
+                    <input
+                        id="period-duration"
+                        name="period-duration"
+                        type="number"
+                        inputmode="numeric"
+                        min="1"
+                        max="10"
+                        step="1"
+                        value="5"
+                        aria-describedby="period-duration-hint"
+                        required
+                    >
+                    <span id="period-duration-hint" class="field-hint">Default 5 (range 1–10)</span>
+                </div>
+            </div>
+            <p class="local-privacy">
+                Your dates stay on your device — everything is calculated locally in your browser with no server requests.
+            </p>
+        </form>
+
+        <noscript>
+            <div class="alert alert-warning">
+                JavaScript is required to calculate dates on this page. You can also open
+                <a href="https://t.me/Luna_Cycle_Bot?startapp=src_web_calc_en" style="color: #fde68a;">Luna Cycle in Telegram</a>.
+            </div>
+        </noscript>
+
+        <div role="alert" aria-atomic="true">
+            <p id="calc-error" class="alert alert-error hidden"></p>
+        </div>
+        <div role="status" aria-atomic="true">
+            <p id="calc-warning" class="alert alert-warning hidden"></p>
+        </div>
+
+        <div class="cta-box">
+            <p class="cta-title">Save this forecast &amp; get reminders in Telegram</p>
+            <p>
+                <strong>Luna Cycle</strong> adapts predictions to your actual cycle history and sends gentle Telegram reminders — no separate app to download.
+            </p>
+            <a class="cta" href="https://t.me/Luna_Cycle_Bot?startapp=src_web_calc_en">
+                Open Luna Cycle in Telegram
+            </a>
+            <p class="sub-cta">
+                Core tracking and reminders are free · Free Early Access until Jan 31, 2027.
+            </p>
+        </div>
+
+        <section id="calc-results-section">
+            <div class="results-header">
+                <h2>Next 3 cycles (estimate)</h2>
+                <span id="results-meta" class="results-meta" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <div id="cycle-list" class="cycle-list"></div>
+        </section>
+
+        <div class="cta-box">
+            <p class="cta-title">Want predictions based on your real cycle history?</p>
+            <p>
+                Log periods in two taps, track symptoms inside the app or in chat with <code>/log</code>, and export a doctor-ready HTML report whenever you need it.
+            </p>
+            <a class="cta" href="https://t.me/Luna_Cycle_Bot?startapp=src_web_calc_en">
+                Save forecast in Telegram
+            </a>
+            <p class="sub-cta">
+                Works on iOS, Android, and Telegram Desktop · Zero ads, no email or password.
+            </p>
+        </div>
+
+        <h2>Import history &amp; Partner Mode</h2>
+        <div class="feature-grid">
+            <article class="feature-card">
+                <span class="pill">1-minute import</span>
+                <h3>Switching from Flo or Clue?</h3>
+                <p>
+                    Bring your existing cycle history into Luna Cycle in about a minute. Your export archive is decrypted and parsed locally on your device — the file itself is never uploaded, and only the records you confirm are saved.
+                </p>
+            </article>
+            <article class="feature-card">
+                <span class="pill">No app download</span>
+                <h3>Partner Mode in Telegram</h3>
+                <p>
+                    Share a one-time Telegram link with your partner — no separate app or sign-up required. Partners only see your current phase, estimated next start date, and a period/PMS flag — never your notes, symptoms, or fertile window. Revoke access in one tap.
+                </p>
+            </article>
+        </div>
+
+        <div class="note">
+            <strong>Calendar estimate disclaimer:</strong> this calculator uses a simple calendar formula based on average cycle length (ovulation estimated 14 days before the next predicted start, PMS window 1–5 days before; if your actual period starts earlier or later, the ovulation, fertile, and PMS windows shift along with it). It does not account for LH tests, basal body temperature, stress, or your past cycle variation. Luna Cycle is not a medical device or a method of contraception.
+        </div>
+
+        <div class="note">
+            <strong>App privacy, honestly:</strong> in Luna Cycle you sign in with your Telegram account, and your records are stored in Supabase with Row Level Security so they sync across devices (this is not end-to-end encrypted). No ads, we never sell or share your personal health data with third parties, and <code>/delete</code> permanently removes everything anytime.
+        </div>
+
+        <footer class="footer">
+            <a href="./app.html">About Luna Cycle</a>
+            <a href="./calculator-ru.html" hreflang="ru" lang="ru">Калькулятор на русском</a>
+            <a href="./">Privacy Policy</a>
+            <a href="https://t.me/LunaCycleSupport">Support (@LunaCycleSupport)</a>
+        </footer>
+    </main>
+
+    <script src="./assets/calculator.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор цикла и овуляции онлайн — Luna Cycle</title>
+    <meta name="description" content="Бесплатный онлайн-калькулятор месячных, овуляции и ПМС на 3 цикла вперёд. Мгновенный расчёт в браузере без регистрации, сохранение прогноза и напоминания в Telegram.">
+    <link rel="canonical" href="https://shadowy18.github.io/luna-docs/calculator-ru.html">
+    <link rel="alternate" hreflang="ru" href="https://shadowy18.github.io/luna-docs/calculator-ru.html">
+    <link rel="alternate" hreflang="en" href="https://shadowy18.github.io/luna-docs/calculator-en.html">
+    <link rel="alternate" hreflang="x-default" href="https://shadowy18.github.io/luna-docs/calculator-en.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Luna Cycle">
+    <meta property="og:title" content="Калькулятор цикла и овуляции онлайн — Luna Cycle">
+    <meta property="og:description" content="Рассчитайте ближайшие 3 цикла, ориентировочное окно овуляции и ПМС прямо в браузере — без регистрации и рекламы.">
+    <meta property="og:url" content="https://shadowy18.github.io/luna-docs/calculator-ru.html">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Калькулятор цикла и овуляции онлайн — Luna Cycle">
+    <meta name="twitter:description" content="Мгновенный календарный расчёт ближайших 3 циклов, окна овуляции и ПМС прямо в браузере.">
+    <link rel="stylesheet" href="./assets/calculator.css">
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": "Калькулятор цикла и овуляции — Luna Cycle",
+            "url": "https://shadowy18.github.io/luna-docs/calculator-ru.html",
+            "inLanguage": "ru",
+            "applicationCategory": "HealthApplication",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true,
+            "description": "Бесплатный клиентский калькулятор менструального цикла, ориентировочного окна овуляции и ПМС на 3 цикла вперёд."
+        }
+    </script>
+</head>
+<body>
+    <main class="container" data-luna-calculator data-lang="ru">
+        <div class="top-bar">
+            <span class="badge">Расчёт прямо в браузере · Без регистрации</span>
+            <nav class="lang-switch" aria-label="Выбор языка">
+                <span aria-current="page">RU</span>
+                <a href="./calculator-en.html" hreflang="en" lang="en">EN</a>
+            </nav>
+        </div>
+
+        <h1>Калькулятор цикла и овуляции</h1>
+        <p class="lead">
+            Укажите дату начала последних месячных, среднюю длину цикла и длительность —
+            калькулятор сразу покажет календарную оценку ближайших 3 циклов, окна овуляции и ПМС.
+        </p>
+
+        <form class="calc-form" novalidate>
+            <div class="form-grid">
+                <div class="field">
+                    <label for="last-period-date">Начало последних месячных</label>
+                    <input
+                        id="last-period-date"
+                        name="last-period-date"
+                        type="date"
+                        min="1970-01-01"
+                        max="2100-12-31"
+                        aria-describedby="last-period-date-hint"
+                        required
+                    >
+                    <span id="last-period-date-hint" class="field-hint">Первый день последних месячных</span>
+                </div>
+                <div class="field">
+                    <label for="cycle-length">Длина цикла (дней)</label>
+                    <input
+                        id="cycle-length"
+                        name="cycle-length"
+                        type="number"
+                        inputmode="numeric"
+                        min="20"
+                        max="45"
+                        step="1"
+                        value="28"
+                        aria-describedby="cycle-length-hint"
+                        required
+                    >
+                    <span id="cycle-length-hint" class="field-hint">По умолчанию 28 (от 20 до 45)</span>
+                </div>
+                <div class="field">
+                    <label for="period-duration">Длительность (дней)</label>
+                    <input
+                        id="period-duration"
+                        name="period-duration"
+                        type="number"
+                        inputmode="numeric"
+                        min="1"
+                        max="10"
+                        step="1"
+                        value="5"
+                        aria-describedby="period-duration-hint"
+                        required
+                    >
+                    <span id="period-duration-hint" class="field-hint">По умолчанию 5 (от 1 до 10)</span>
+                </div>
+            </div>
+            <p class="local-privacy">
+                Данные не отправляются на сервер — все вычисления выполняются локально на вашем устройстве.
+            </p>
+        </form>
+
+        <noscript>
+            <div class="alert alert-warning">
+                Для расчёта на странице нужен JavaScript. Вы также можете открыть
+                <a href="https://t.me/Luna_Cycle_Bot?startapp=src_web_calc_ru" style="color: #fde68a;">Luna Cycle в Telegram</a>.
+            </div>
+        </noscript>
+
+        <div role="alert" aria-atomic="true">
+            <p id="calc-error" class="alert alert-error hidden"></p>
+        </div>
+        <div role="status" aria-atomic="true">
+            <p id="calc-warning" class="alert alert-warning hidden"></p>
+        </div>
+
+        <div class="cta-box">
+            <p class="cta-title">Сохранить прогноз и получать напоминания в Telegram</p>
+            <p>
+                В <strong>Luna Cycle</strong> прогноз уточняется по вашей реальной истории циклов, а деликатные напоминания приходят прямо в Telegram — без установки отдельного приложения.
+            </p>
+            <a class="cta" href="https://t.me/Luna_Cycle_Bot?startapp=src_web_calc_ru">
+                Открыть Luna Cycle в Telegram
+            </a>
+            <p class="sub-cta">
+                Базовый трекинг и напоминания бесплатны · Открытый Early Access до 31 января 2027.
+            </p>
+        </div>
+
+        <section id="calc-results-section">
+            <div class="results-header">
+                <h2>Прогноз на ближайшие 3 цикла</h2>
+                <span id="results-meta" class="results-meta" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <div id="cycle-list" class="cycle-list"></div>
+        </section>
+
+        <div class="cta-box">
+            <p class="cta-title">Хотите, чтобы календарь сам подстраивался под ваши циклы?</p>
+            <p>
+                Отмечайте начало месячных в два нажатия, ведите дневник симптомов в приложении или в чате командой <code>/log</code> и выгружайте отчёт для врача.
+            </p>
+            <a class="cta" href="https://t.me/Luna_Cycle_Bot?startapp=src_web_calc_ru">
+                Сохранить прогноз в Telegram
+            </a>
+            <p class="sub-cta">
+                Работает на iOS, Android и в Telegram Desktop · Без рекламы и отдельной регистрации.
+            </p>
+        </div>
+
+        <h2>Перенос данных и Режим партнёра</h2>
+        <div class="feature-grid">
+            <article class="feature-card">
+                <span class="pill">Перенос за 1 минуту</span>
+                <h3>Переходите из Flo или Clue?</h3>
+                <p>
+                    Импортируйте архив истории прямо в Luna Cycle. Файл экспорта расшифровывается и разбирается локально на вашем устройстве — сам архив на сервер не загружается, сохраняются только подтверждённые записи циклов и симптомов.
+                </p>
+            </article>
+            <article class="feature-card">
+                <span class="pill">Без установки приложений</span>
+                <h3>Режим партнёра в Telegram</h3>
+                <p>
+                    Подключите партнёра по одноразовой ссылке: ему не нужно скачивать трекер или заводить аккаунт. Партнёр видит только текущую фазу, ориентировочную дату следующего цикла и флаг месячных/ПМС — заметки, симптомы и фертильное окно не передаются. Доступ отключается в один тап.
+                </p>
+            </article>
+        </div>
+
+        <div class="note">
+            <strong>Честный дисклеймер:</strong> калькулятор строит простую календарную оценку по средней длине цикла (овуляция ориентировочно за 14 дней до прогнозируемого начала, ПМС-окно — за 1–5 дней; если реальное начало цикла сместится, окна овуляции, фертильности и ПМС сдвигаются вместе с ним). Расчёт не учитывает тесты на ЛГ, базальную температуру, стресс и индивидуальные колебания прошлых циклов. Luna Cycle не является медицинским изделием и не может использоваться как метод контрацепции.
+        </div>
+
+        <div class="note">
+            <strong>О приватности приложения:</strong> вход в Luna Cycle происходит через ваш аккаунт Telegram, записи хранятся в Supabase с изоляцией доступа (Row Level Security) для синхронизации между устройствами (без сквозного шифрования E2EE). Мы не показываем рекламу, не продаём и не передаём ваши персональные данные о здоровье третьим лицам, а команда <code>/delete</code> в боте навсегда удаляет аккаунт и все записи.
+        </div>
+
+        <footer class="footer">
+            <a href="./app.html">О Luna Cycle (EN)</a>
+            <a href="./calculator-en.html" hreflang="en" lang="en">English Calculator</a>
+            <a href="./">Политика конфиденциальности</a>
+            <a href="https://t.me/LunaCycleSupport">Поддержка (@LunaCycleSupport)</a>
+        </footer>
+    </main>
+
+    <script src="./assets/calculator.js" defer></script>
+</body>
+</html>
